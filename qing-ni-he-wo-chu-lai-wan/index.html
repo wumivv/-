@@ -104,6 +104,7 @@
         <div><dt>美食：</dt><dd id="food-summary"></dd></div>
       </dl>
       <div class="final-actions">
+        <button id="save-card" class="pink-button">保存纪念卡片到相册</button>
         <a id="email-result" class="pink-button email-button">把结果发到老薇邮箱</a>
         <button id="copy-result" class="secondary-button">复制结果</button>
         <button id="edit-plan" class="text-button">再改改安排</button>
@@ -236,6 +237,105 @@
     $('#email-result').href=`mailto:wumivv9682@gmail.com?subject=${subject}&body=${body}`;
     openStage('#final');
   });
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const lines = [];
+    let line = '';
+    [...text].forEach(char => {
+      const test = line + char;
+      if(ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = char;
+      } else line = test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  $('#save-card').addEventListener('click', async e => {
+    const button = e.currentTarget;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext('2d');
+
+    const background = ctx.createLinearGradient(0,0,1080,1440);
+    background.addColorStop(0,'#08111f');
+    background.addColorStop(.55,'#17213d');
+    background.addColorStop(1,'#281426');
+    ctx.fillStyle = background;
+    ctx.fillRect(0,0,1080,1440);
+
+    ctx.strokeStyle = '#ef83bc';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.roundRect(54,54,972,1332,48);
+    ctx.stroke();
+
+    ctx.globalAlpha = .16;
+    ctx.strokeStyle = '#f8b0d4';
+    ctx.lineWidth = 4;
+    for(let r=90;r<410;r+=54) {
+      ctx.beginPath();
+      ctx.arc(1000,60,r,Math.PI*.55,Math.PI*1.25);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#f29bc8';
+    ctx.font = '700 34px system-ui, sans-serif';
+    ctx.fillText('🕷️  老兰的蜘蛛侠出去玩计划',100,150);
+
+    ctx.fillStyle = '#fff8ee';
+    ctx.font = '800 72px system-ui, sans-serif';
+    ctx.fillText('go～go～go～go～',100,270);
+    ctx.fillText('出发喽！',100,360);
+
+    ctx.fillStyle = '#d9def2';
+    ctx.font = '500 39px system-ui, sans-serif';
+    ctx.fillText('兰兰滴天空w，白白滴云朵w',100,435);
+
+    const drawItem = (label, value, y) => {
+      ctx.fillStyle = 'rgba(255,255,255,.08)';
+      ctx.beginPath();
+      ctx.roundRect(90,y,900,280,38);
+      ctx.fill();
+      ctx.fillStyle = '#f29bc8';
+      ctx.font = '700 36px system-ui, sans-serif';
+      ctx.fillText(label,130,y+70);
+      ctx.fillStyle = '#fff8ee';
+      ctx.font = '600 44px system-ui, sans-serif';
+      const lines = wrapCanvasText(ctx,value,800).slice(0,3);
+      lines.forEach((line,index) => ctx.fillText(line,130,y+145+index*58));
+    };
+
+    drawItem('活动：',$('#activity-summary').textContent,520);
+    drawItem('美食：',$('#food-summary').textContent,840);
+
+    ctx.fillStyle = '#aeb8d3';
+    ctx.font = '500 30px system-ui, sans-serif';
+    ctx.fillText('蜘蛛侠负责冒险，老薇负责发出邀请。',100,1285);
+    ctx.fillStyle = '#f29bc8';
+    ctx.font = '700 31px system-ui, sans-serif';
+    ctx.fillText('MOVIE NIGHT · W × L',100,1340);
+
+    try {
+      if(document.fonts && document.fonts.ready) await document.fonts.ready;
+      const link = document.createElement('a');
+      link.download = '请你和我出来玩-老兰的蜘蛛侠计划.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      button.textContent = '图片保存好啦 ✓';
+      setTimeout(() => button.textContent = '保存纪念卡片到相册',2000);
+    } catch {
+      button.textContent = '请长按图片保存';
+      const image = new Image();
+      image.src = canvas.toDataURL('image/png');
+      image.alt = '老兰的蜘蛛侠出去玩计划';
+      const popup = window.open('');
+      if(popup) popup.document.body.appendChild(image);
+    }
+  });
+
   $('#copy-result').addEventListener('click', async e => {
     const text=`活动：${$('#activity-summary').textContent}\n美食：${$('#food-summary').textContent}`;
     try{ await navigator.clipboard.writeText(text); e.currentTarget.textContent='复制好啦'; setTimeout(()=>e.currentTarget.textContent='复制结果',1800); }catch{}
