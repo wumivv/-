@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070c14">
+  <title>请你和我出来玩｜兰哥的蜘蛛侠邀请</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .js-hidden{display:none!important}
+    button{font:inherit}
+    .city-lights i{display:block}
+  </style>
+</head>
+<body>
+<main class="invitation-shell">
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="projector-beam" aria-hidden="true"></div>
+  <div class="city-lights" aria-hidden="true"></div>
+  <div class="web web-top" aria-hidden="true"></div>
+  <div class="web web-bottom" aria-hidden="true"></div>
+
+  <section class="hero" aria-labelledby="invite-title">
+    <div class="copy-column">
+      <p class="eyebrow"><span aria-hidden="true">🎟</span>老兰！！！咱们去看电影吧</p>
+      <h1 id="invite-title">兰哥<br><span>《蜘蛛侠》上映了！</span></h1>
+      <p class="intro">如果你刚好有空，我们就一起去看<br>被全世界遗忘的彼得帕克如何冒险！</p>
+
+      <div id="invite-actions" class="actions" aria-label="选择是否接受邀请">
+        <button class="primary-button" data-accept>可以，一起去</button>
+        <button class="secondary-button" id="later-button">最近不太方便</button>
+      </div>
+
+      <div id="plea-panel" class="plea-panel js-hidden" aria-live="polite">
+        <div class="cute-orbit orbit-one" aria-hidden="true">💗</div>
+        <div class="cute-orbit orbit-two" aria-hidden="true">✨</div>
+        <div class="plea-face" aria-hidden="true"><span class="plea-eyes">🥺</span><i></i><i></i></div>
+        <p class="answer-kicker">再考虑一下嘛</p>
+        <h2>呜呜呜你真的没空不愿意吗？</h2>
+        <p class="plea-copy">再问你一次呜呜<span>拜托拜托！</span></p>
+        <div class="plea-actions">
+          <button class="pink-button" data-accept>好吧，我拿你没办法</button>
+          <button class="secondary-button" id="plea-no">不去</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cinema-scene" aria-hidden="true">
+      <div class="red-orbit"></div>
+      <div class="projector"><div class="projector-lens"></div></div>
+      <div class="seat-row">
+        <div class="seat"><span>W</span></div>
+        <div class="seat"><span>L</span></div>
+      </div>
+      <p class="ticket-stub"><small>MOVIE NIGHT</small><b>两张票 · 位置待定</b><span>等待老兰选择座位</span></p>
+    </div>
+  </section>
+
+  <section id="discussion" class="screen-overlay discussion-overlay js-hidden" aria-labelledby="discussion-title">
+    <div class="discussion-card">
+      <div class="discussion-sparkle sparkle-one" aria-hidden="true">✨</div>
+      <div class="discussion-sparkle sparkle-two" aria-hidden="true">🕷️</div>
+      <div class="discussion-heading">
+        <span class="movie-bubble" aria-hidden="true">🎬</span>
+        <div>
+          <p class="answer-kicker">最后一次认真请求</p>
+          <h2 id="discussion-title">我真的想跟你来一场酣畅淋漓的剧情讨论。</h2>
+        </div>
+      </div>
+      <p class="discussion-copy">难道你不想去看看被世界遗忘后的彼得帕克怎么选吗？</p>
+      <div class="runaway-area">
+        <button id="go-button" class="primary-button fixed-yes go-level-0" data-accept>去</button>
+        <button id="runaway-button" class="runaway-button">不去</button>
+        <div id="escape-dialogue" class="escape-dialogue" aria-live="polite"></div>
+        <span id="escape-counter" class="escape-counter">“不去”已经逃跑 0/6 次</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="preferences" class="screen-overlay preferences-overlay js-hidden" aria-labelledby="preferences-title">
+    <div class="preferences-card">
+      <p class="answer-kicker">🎉 出去玩企划启动</p>
+      <h2 id="preferences-title">芜湖！！！我就知道你会同意</h2>
+      <fieldset>
+        <legend>那么你当天想吃些什么呢？</legend>
+        <div id="food-grid" class="choice-grid"></div>
+        <p id="food-hint" class="field-hint js-hidden">先选一个当天想吃的嘛 🍔</p>
+      </fieldset>
+      <fieldset>
+        <legend>除了看电影之外你还想做些什么呢？（多选）</legend>
+        <div id="activity-grid" class="choice-grid"></div>
+      </fieldset>
+      <button id="generate-button" class="pink-button generate-button">选好啦，出发！</button>
+    </div>
+  </section>
+
+  <section id="final" class="screen-overlay final-overlay js-hidden" aria-labelledby="final-title">
+    <div class="final-card">
+      <p class="answer-kicker">☁️ 今日份快乐已确认</p>
+      <h2 id="final-title">go～go～go～go～，出发喽！<br><span>兰兰滴天空w，白白滴云朵w</span></h2>
+      <div class="cloud-line" aria-hidden="true">☁️　🕷️　☁️</div>
+      <dl class="summary-card">
+        <div><dt>活动：</dt><dd id="activity-summary"></dd></div>
+        <div><dt>美食：</dt><dd id="food-summary"></dd></div>
+      </dl>
+      <div class="final-actions">
+        <a id="email-result" class="pink-button email-button">把结果发到老薇邮箱</a>
+        <button id="copy-result" class="secondary-button">复制结果</button>
+        <button id="edit-plan" class="text-button">再改改安排</button>
+      </div>
+      <p class="privacy-note">点击发送会打开你的邮件应用，请再按一次“发送”。</p>
+    </div>
+  </section>
+
+  <section id="next-week" class="screen-overlay next-week-overlay js-hidden" aria-labelledby="next-week-title">
+    <div class="next-week-card">
+      <div class="next-week-clouds" aria-hidden="true">☁️　💗　☁️</div>
+      <p class="answer-kicker">好吧，这周先放过你</p>
+      <h2 id="next-week-title">那下周再约你吧！</h2>
+      <p>这次先记在小本本上，下周再问老兰要不要一起出去玩～</p>
+      <div class="spoiler-note"><strong>我要剧透！</strong><span>蜘蛛侠竟然叫彼得帕克！！！omg</span></div>
+      <a id="next-week-email" class="pink-button next-week-send">把“下周再约”发给老薇</a>
+      <p class="privacy-note">点击后会打开邮件应用，请再按一次“发送”。</p>
+    </div>
+  </section>
+
+  <div id="sad-modal" class="sad-modal js-hidden" role="dialog" aria-modal="true" aria-labelledby="sad-text">
+    <div class="sad-modal-card">
+      <div class="sad-emoji" aria-hidden="true">😭🎤</div>
+      <p id="sad-text"><span>哎好吧（叹气）</span><span>咱俩好久没一起玩儿了QAQ</span><span>不让按钮跑了</span><span>让我独自一人大声伤痛唱歌吧😭</span></p>
+      <button id="sad-confirm" class="pink-button">好啦好啦，我知道了</button>
+    </div>
+  </div>
+
+  <p class="footer-note">蜘蛛侠负责冒险，老薇负责发出邀请。</p>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const show = el => el.classList.remove('js-hidden');
+  const hide = el => el.classList.add('js-hidden');
+  const overlays = $$('.screen-overlay');
+  const foodOptions = ['烧烤','椰子鸡','麻辣火锅','汉堡','炒菜','日料','听老薇安排','这些都没有想吃的，听兰哥的'];
+  const activityOptions = ['散步','KTV唱歌','草上睡觉','做运动','做手工','画画','发呆','寻宝','看展览','咖啡馆','听老薇安排','这些都没有想做的，做兰哥想做的'];
+  const positions = [
+    {left:'62%',top:'16%',rotate:'-4deg'},{left:'8%',top:'63%',rotate:'5deg'},
+    {left:'68%',top:'67%',rotate:'-6deg'},{left:'38%',top:'42%',rotate:'4deg'},
+    {left:'76%',top:'38%',rotate:'-3deg'},{left:'12%',top:'28%',rotate:'6deg'}
+  ];
+  const messages = ['他怎么会逃跑！？','他有自己的想法','他一定听到了我很想和你看电影的心声','如果世界都遗忘我了，你会怎么做？'];
+  let food = '';
+  let activities = [];
+  let escapeCount = 0;
+  let lastEscape = 0;
+
+  for(let i=0;i<18;i++) $('.city-lights').appendChild(document.createElement('i'));
+  const openStage = id => { overlays.forEach(hide); show($(id)); };
+  const accept = () => openStage('#preferences');
+  $$('[data-accept]').forEach(b => b.addEventListener('click', accept));
+  $('#later-button').addEventListener('click', () => { hide($('#invite-actions')); show($('#plea-panel')); });
+  $('#plea-no').addEventListener('click', () => openStage('#discussion'));
+
+  function renderEscapeMessages() {
+    const box = $('#escape-dialogue');
+    box.innerHTML = '';
+    messages.slice(0, Math.min(escapeCount,4)).forEach((message,index) => {
+      const p = document.createElement('p');
+      p.className = `escape-message message-${index+1}`;
+      p.innerHTML = `<span aria-hidden="true">${index%2===0?'💭':'！'}</span>${message}`;
+      box.appendChild(p);
+    });
+    if(escapeCount >= 5) {
+      const p = document.createElement('p');
+      p.className = 'escape-message message-final';
+      p.innerHTML = '<span aria-hidden="true">💗</span>跑得掉按钮，跑不掉老薇的心声。';
+      box.appendChild(p);
+    }
+  }
+  function moveNo() {
+    const now = Date.now();
+    if(escapeCount >= 6 || now-lastEscape < 320) return;
+    lastEscape = now;
+    escapeCount++;
+    const pos = positions[Math.min(escapeCount,5)];
+    const no = $('#runaway-button');
+    no.style.left = pos.left; no.style.top = pos.top; no.style.transform = `rotate(${pos.rotate})`;
+    const go = $('#go-button');
+    go.className = `primary-button fixed-yes go-level-${Math.min(escapeCount,6)}`;
+    void go.offsetWidth;
+    $('#escape-counter').textContent = `“不去”已经逃跑 ${escapeCount}/6 次`;
+    renderEscapeMessages();
+    if(escapeCount >= 6) setTimeout(() => show($('#sad-modal')), 900);
+  }
+  ['pointerenter','pointerdown','click'].forEach(evt => $('#runaway-button').addEventListener(evt, e => { if(evt!=='pointerenter') e.preventDefault(); moveNo(); }));
+  $('#sad-confirm').addEventListener('click', () => { hide($('#sad-modal')); openStage('#next-week'); });
+
+  foodOptions.forEach(item => {
+    const b=document.createElement('button'); b.type='button'; b.className='choice'; b.textContent=item;
+    b.addEventListener('click', () => { food=item; $$('#food-grid .choice').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); hide($('#food-hint')); });
+    $('#food-grid').appendChild(b);
+  });
+  activityOptions.forEach(item => {
+    const b=document.createElement('button'); b.type='button'; b.className='choice'; b.textContent=item;
+    b.addEventListener('click', () => {
+      if(activities.includes(item)){ activities=activities.filter(x=>x!==item); b.classList.remove('selected'); b.textContent=item; }
+      else { activities.push(item); b.classList.add('selected'); b.textContent='✓ '+item; }
+    });
+    $('#activity-grid').appendChild(b);
+  });
+  $('#generate-button').addEventListener('click', () => {
+    if(!food){ show($('#food-hint')); return; }
+    const activityText = activities.length ? activities.join('、') : '看完电影再随心决定';
+    $('#activity-summary').textContent = activityText;
+    $('#food-summary').textContent = food;
+    const subject=encodeURIComponent('老兰的蜘蛛侠出去玩回复');
+    const body=encodeURIComponent(`老兰的蜘蛛侠出去玩回复来啦！\n\n活动：${activityText}\n美食：${food}\n\ngo～go～go～go～，出发喽！\n兰兰滴天空w，白白滴云朵w`);
+    $('#email-result').href=`mailto:wumivv9682@gmail.com?subject=${subject}&body=${body}`;
+    openStage('#final');
+  });
+  $('#copy-result').addEventListener('click', async e => {
+    const text=`活动：${$('#activity-summary').textContent}\n美食：${$('#food-summary').textContent}`;
+    try{ await navigator.clipboard.writeText(text); e.currentTarget.textContent='复制好啦'; setTimeout(()=>e.currentTarget.textContent='复制结果',1800); }catch{}
+  });
+  $('#edit-plan').addEventListener('click', () => openStage('#preferences'));
+  $('#next-week-email').href='mailto:wumivv9682@gmail.com?subject='+encodeURIComponent('老兰的出去玩回复：下周再约')+'&body='+encodeURIComponent('老兰这周真的不方便，那下周再约你吧！\n\n本周结果：这次先不去，下周再约。\n\n我要剧透！蜘蛛侠竟然叫彼得帕克！！！omg');
+})();
+</script>
+</body>
+</html>
