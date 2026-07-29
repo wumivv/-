@@ -70,7 +70,7 @@
       <p class="discussion-copy">难道你不想去看看被世界遗忘后的彼得帕克怎么选吗？</p>
       <div class="runaway-area">
         <button id="go-button" class="primary-button fixed-yes go-level-0" data-accept>去</button>
-        <button id="runaway-button" class="runaway-button" style="left:62%;top:16%;transform:rotate(-4deg)">不去</button>
+        <button id="runaway-button" class="runaway-button" style="left:68%;top:10%;transform:rotate(-4deg)">不去</button>
         <div id="escape-dialogue" class="escape-dialogue" aria-live="polite"></div>
         <span id="escape-counter" class="escape-counter">“不去”已经逃跑 0/6 次</span>
       </div>
@@ -145,14 +145,14 @@
   const foodOptions = ['烧烤','椰子鸡','麻辣火锅','汉堡','炒菜','日料','听老薇安排','这些都没有想吃的，听兰哥的'];
   const activityOptions = ['散步','KTV唱歌','草上睡觉','做运动','做手工','画画','发呆','寻宝','看展览','咖啡馆','听老薇安排','这些都没有想做的，做兰哥想做的'];
   const positions = [
-    {left:'62%',top:'16%',rotate:'-4deg'},{left:'8%',top:'63%',rotate:'5deg'},
-    {left:'68%',top:'67%',rotate:'-6deg'},{left:'38%',top:'42%',rotate:'4deg'},
-    {left:'76%',top:'38%',rotate:'-3deg'},{left:'12%',top:'28%',rotate:'6deg'}
+    {left:'68%',top:'10%',rotate:'-4deg'},{left:'8%',top:'63%',rotate:'5deg'},
+    {left:'68%',top:'67%',rotate:'-6deg'},{left:'42%',top:'43%',rotate:'4deg'},
+    {left:'72%',top:'38%',rotate:'-3deg'},{left:'58%',top:'54%',rotate:'6deg'}
   ];
   const mobilePositions = [
     {left:'58%',top:'7%',rotate:'-4deg'},{left:'8%',top:'48%',rotate:'5deg'},
-    {left:'58%',top:'62%',rotate:'-6deg'},{left:'36%',top:'36%',rotate:'4deg'},
-    {left:'56%',top:'25%',rotate:'-3deg'},{left:'9%',top:'22%',rotate:'6deg'}
+    {left:'58%',top:'64%',rotate:'-6deg'},{left:'40%',top:'39%',rotate:'4deg'},
+    {left:'58%',top:'29%',rotate:'-3deg'},{left:'12%',top:'70%',rotate:'6deg'}
   ];
   const messages = ['他怎么会逃跑！？','他有自己的想法','他一定听到了我很想和你看电影的心声','如果世界都遗忘我了，你会怎么做？'];
   let food = '';
@@ -183,15 +183,26 @@
       box.appendChild(p);
     }
   }
+  function positionNoButton(index = 0) {
+    const activePositions = matchMedia('(max-width: 560px)').matches ? mobilePositions : positions;
+    const pos = activePositions[Math.min(index,5)];
+    const no = $('#runaway-button');
+    no.style.left = pos.left;
+    no.style.top = pos.top;
+    no.style.transform = `rotate(${pos.rotate})`;
+  }
+
+  positionNoButton(0);
+  addEventListener('resize', () => {
+    if(escapeCount === 0) positionNoButton(0);
+  });
+
   function moveNo() {
     const now = Date.now();
     if(escapeCount >= 6 || now-lastEscape < 320) return;
     lastEscape = now;
     escapeCount++;
-    const activePositions = matchMedia('(max-width: 560px)').matches ? mobilePositions : positions;
-    const pos = activePositions[Math.min(escapeCount,5)];
-    const no = $('#runaway-button');
-    no.style.left = pos.left; no.style.top = pos.top; no.style.transform = `rotate(${pos.rotate})`;
+    positionNoButton(escapeCount);
     const go = $('#go-button');
     go.className = `primary-button fixed-yes go-level-${Math.min(escapeCount,6)}`;
     void go.offsetWidth;
